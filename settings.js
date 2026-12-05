@@ -4,20 +4,17 @@
  */
 
 const SETTINGS_KEY = 'PackNoticeSettings';
+const LEGACY_BAY_RE = /bay[123](planner|yoneticipersonel)@thy\.com$/i;
 
 const DefaultSettings = {
     zimmetMode: 'BIRIM', // 'BIRIM' or 'PLANNER'
     saw1To: [
-        'tt-ubbsaw-bay1planner@thy.com',
-        'ttubbsawbay1yoneticipersonel@thy.com',
-        'ttubbsawbay2planner@thy.com',
-        'ttubbsawbay2yoneticipersonel@thy.com'
+        'ttubbsaw1planner@thy.com',
+        'ttubbsaw1yoneticipersonel@thy.com'
     ],
     saw2To: [
-        'ttubbsawbay3planner@thy.com',
-        'ttubbsawbay3yoneticipersonel@thy.com',
-        'ttubbsawbay2planner@thy.com',
-        'ttubbsawbay2yoneticipersonel@thy.com'
+        'ttubbsaw2planner@thy.com',
+        'ttubbsaw2yoneticipersonel@thy.com'
     ],
     cc: ['ttubbsawpakethazirlik@thy.com', 'ttubbsawbakimplanlama@thy.com']
 };
@@ -31,6 +28,10 @@ function cloneDefaults() {
     };
 }
 
+function hasLegacyBayAddresses(list) {
+    return Array.isArray(list) && list.some(e => LEGACY_BAY_RE.test(String(e || '').trim()));
+}
+
 function loadSettings() {
     const saved = localStorage.getItem(SETTINGS_KEY);
     if (saved) {
@@ -42,10 +43,12 @@ function loadSettings() {
                     parsed[key] = parsed[key].split(',').map(e => e.trim()).filter(e => e);
                 }
             });
+            const saw1Valid = Array.isArray(parsed.saw1To) && parsed.saw1To.length > 0 && !hasLegacyBayAddresses(parsed.saw1To);
+            const saw2Valid = Array.isArray(parsed.saw2To) && parsed.saw2To.length > 0 && !hasLegacyBayAddresses(parsed.saw2To);
             return {
                 zimmetMode: parsed.zimmetMode || DefaultSettings.zimmetMode,
-                saw1To: Array.isArray(parsed.saw1To) && parsed.saw1To.length > 0 ? [...parsed.saw1To] : [...DefaultSettings.saw1To],
-                saw2To: Array.isArray(parsed.saw2To) && parsed.saw2To.length > 0 ? [...parsed.saw2To] : [...DefaultSettings.saw2To],
+                saw1To: saw1Valid ? [...parsed.saw1To] : [...DefaultSettings.saw1To],
+                saw2To: saw2Valid ? [...parsed.saw2To] : [...DefaultSettings.saw2To],
                 cc: Array.isArray(parsed.cc) ? [...parsed.cc] : [...DefaultSettings.cc]
             };
         } catch (e) {
