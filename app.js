@@ -4,7 +4,7 @@
  */
 
 // Debugging log
-console.log("PackNotice: Script loading version 1.5...");
+console.log("PackNotice: Script loading version 1.6...");
 
 // Check if settings are available
 if (!window.PackSettings) {
@@ -139,12 +139,12 @@ function initApp() {
     }
 
     // Email inputs - Add Enter key listener
-    ['inBay1', 'inBay2', 'inBay3', 'inCc'].forEach(id => {
+    ['inSaw1', 'inSaw2', 'inCc'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
             el.addEventListener('keypress', (e) => {
                 if (e.key === 'Enter') {
-                    const keyMap = { 'inBay1': 'bay1To', 'inBay2': 'bay2To', 'inBay3': 'bay3To', 'inCc': 'cc' };
+                    const keyMap = { 'inSaw1': 'saw1To', 'inSaw2': 'saw2To', 'inCc': 'cc' };
                     addEmailFromUI(keyMap[id], id);
                 }
             });
@@ -152,7 +152,7 @@ function initApp() {
     });
 
     // Real-time preview updates
-    const inputs = ['txtAc', 'txtBakim', 'dateInput'];
+    const inputs = ['txtAc', 'txtBakim', 'dateInput', 'txtAcid'];
     inputs.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('input', updatePreview);
@@ -192,9 +192,9 @@ function initApp() {
     if (btnSaveSettings) {
         btnSaveSettings.onclick = () => {
             // BOŞ LİSTE KONTROLÜ
-            if (currentSettings.bay1To.length === 0 || currentSettings.bay2To.length === 0 || currentSettings.bay3To.length === 0) {
+            if (currentSettings.saw1To.length === 0 || currentSettings.saw2To.length === 0) {
                 showAlert(
-                    "<b>TÜM BAY LİSTELERİNDE EN AZ 1 ALICI OLMALIDIR!</b><br><br>" +
+                    "<b>TÜM MÜDÜRLÜK LİSTELERİNDE EN AZ 1 ALICI OLMALIDIR!</b><br><br>" +
                     "LÜTFEN ALICI EKLEYİN VEYA <b style='color: var(--accent);'>VARSAYILANLARA DÖN</b>'Ü KULLANIN.",
                     "⚠️ KAYIT BAŞARISIZ"
                 );
@@ -203,9 +203,8 @@ function initApp() {
 
             const newSettings = {
                 zimmetMode: document.getElementById('selZimmetMode').value,
-                bay1To: currentSettings.bay1To,
-                bay2To: currentSettings.bay2To,
-                bay3To: currentSettings.bay3To,
+                saw1To: currentSettings.saw1To,
+                saw2To: currentSettings.saw2To,
                 cc: currentSettings.cc
             };
             window.PackSettings.save(newSettings);
@@ -287,18 +286,19 @@ function applyZimmetMode() {
     } else {
         skillGrid.classList.remove('hidden');
         plannerNote.classList.add('hidden');
-        // Reset skills based on current type
-        const type = document.querySelector('input[name="type"]:checked').value;
-        handleTypeChange(type);
+        // Reset skills based on current type (if selected)
+        const typeEl = document.querySelector('input[name="type"]:checked');
+        if (typeEl) {
+            handleTypeChange(typeEl.value);
+        }
     }
 }
 
 function loadSettingsToUI() {
     const s = currentSettings;
     document.getElementById('selZimmetMode').value = s.zimmetMode;
-    renderEmailList('bay1To', 'listBay1');
-    renderEmailList('bay2To', 'listBay2');
-    renderEmailList('bay3To', 'listBay3');
+    renderEmailList('saw1To', 'listSaw1');
+    renderEmailList('saw2To', 'listSaw2');
     renderEmailList('cc', 'listCc');
 }
 
@@ -325,14 +325,14 @@ window.addEmailFromUI = function (settingKey, inputId) {
     const email = input.value.trim().toLowerCase();
 
     if (!email || !email.includes('@')) {
-        alert("Geçersiz e-posta adresi!");
+        showAlert("GEÇERSİZ E-POSTA ADRESİ!");
         return;
     }
 
     if (!currentSettings[settingKey]) currentSettings[settingKey] = [];
 
     if (currentSettings[settingKey].includes(email)) {
-        alert("Bu adres zaten listede!");
+        showAlert("BU ADRES ZATEN LİSTEDE!");
         return;
     }
 
@@ -347,8 +347,10 @@ window.removeEmail = function (settingKey, index, containerId) {
 };
 
 function generateHTML() {
-    const bay = document.querySelector('input[name="bay"]:checked').value;
-    const typeValue = document.querySelector('input[name="type"]:checked').value;
+    const bayEl = document.querySelector('input[name="bay"]:checked');
+    const bay = bayEl ? bayEl.value : '';
+    const typeEl = document.querySelector('input[name="type"]:checked');
+    const typeValue = typeEl ? typeEl.value : '';
     const ac = document.getElementById('txtAc').value.toUpperCase();
     const bakim = document.getElementById('txtBakim').value.toUpperCase();
     const dateRaw = document.getElementById('dateInput').value;
@@ -374,7 +376,7 @@ function generateHTML() {
             const todayStr = todayObj.toISOString().split('T')[0];
 
             if (dateRaw === todayStr) {
-                date = `${day}.${month}.${year} ${dayName} <span style="color: #E2001A; font-weight: 700;">(BUGÜN)</span>`;
+                date = `${day}.${month}.${year} ${dayName} <span style="color: #B6302C; font-weight: 700;">(BUGÜN)</span>`;
             } else {
                 date = `${day}.${month}.${year} ${dayName}`;
             }
@@ -408,7 +410,7 @@ function generateHTML() {
                                 <p style="margin-top: 0; font-size: 14px;">Sayın İlgililer,</p>
                                 <p style="font-size: 14px;">Aşağıda bilgileri bulunan bakım paketi hazır olup <strong>BMPM</strong> ofisinden teslim alınabilir.</p>
                                 
-                                <div style="background-color: #f4f5f6; border-left: 4px solid #E2001A; padding: 10px 15px; border-radius: 5px; margin-bottom: 15px; font-size: 13px; line-height: 1.5;">
+                                <div style="background-color: #f4f5f6; border-left: 4px solid #B6302C; padding: 10px 15px; border-radius: 5px; margin-bottom: 15px; font-size: 13px; line-height: 1.5;">
                                     <strong>A/C:</strong> ${ac}<br>
                                     <strong>BAKIM ADI:</strong> ${bakim}<br>
                                     <strong>BAKIM GİRİŞ TARİHİ:</strong> ${date}<br>
@@ -422,7 +424,7 @@ function generateHTML() {
                                 <p style="font-size: 14px; margin-bottom: 10px;">Kartların zimmetleneceği <strong>planner sicili ve ismini</strong> bu e-posta yoluyla bildirmenizi rica ederiz.</p>
                                 <table style="width: 100%; border-collapse: collapse; margin-top: 5px;">
                                     <tr>
-                                        <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #E2001A; color: #ffffff; text-align: left; width: 1%; white-space: nowrap; font-weight: bold; font-size: 13px;">PLANNER</th>
+                                        <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #B6302C; color: #ffffff; text-align: left; width: 1%; white-space: nowrap; font-weight: bold; font-size: 13px;">PLANNER</th>
                                         <td style="border: 1px solid #d1d5db; padding: 6px 10px; font-weight: 400 !important; font-style: normal !important; font-family: 'Segoe UI', Tahoma, sans-serif !important;">&nbsp;</td>
                                     </tr>
                                 </table>
@@ -433,8 +435,8 @@ function generateHTML() {
                                 <table style="width: 100%; border-collapse: collapse; margin-top: 5px;">
                                     <thead>
                                         <tr>
-                                            <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #E2001A; color: #ffffff; text-align: left; width: 1%; white-space: nowrap; font-weight: bold; font-size: 13px;">BİRİM</th>
-                                            <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #E2001A; color: #ffffff; text-align: left; font-weight: bold; font-size: 13px;">ZİMMET ÇIKILACAK SİCİL - İSİM</th>
+                                            <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #B6302C; color: #ffffff; text-align: left; width: 1%; white-space: nowrap; font-weight: bold; font-size: 13px;">BİRİM</th>
+                                            <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #B6302C; color: #ffffff; text-align: left; font-weight: bold; font-size: 13px;">ZİMMET ÇIKILACAK SİCİL - İSİM</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -443,6 +445,7 @@ function generateHTML() {
         const skills = [
             { id: 'chk30', name: 'MEKANİK' },
             { id: 'chk35', name: 'KABİN İÇİ' },
+            { id: 'chk36', name: 'TEKSTİL' },
             { id: 'chk40', name: 'AVİYONİK' },
             { id: 'chk51', name: 'YAPISAL' },
             { id: 'chk52', name: 'BOYA' },
@@ -452,7 +455,8 @@ function generateHTML() {
         ];
 
         skills.forEach(skill => {
-            if (document.getElementById(skill.id).checked) {
+            const chkEl = document.getElementById(skill.id);
+            if (chkEl && chkEl.checked) {
                 html += `<tr><td style="border: 1px solid #d1d5db; padding: 6px 10px; font-weight: bold; width: 1%; white-space: nowrap; font-size: 13px;">${skill.name}</td><td style="border: 1px solid #d1d5db; padding: 6px 10px; font-weight: 400 !important; font-style: normal !important; font-family: 'Segoe UI', Tahoma, sans-serif !important; font-size: 13px !important;">&nbsp;</td></tr>`;
             }
         });
@@ -464,8 +468,8 @@ function generateHTML() {
                                 <table style="width: 100%; border-collapse: collapse; margin-top: 5px;">
                                     <thead>
                                         <tr>
-                                            <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #E2001A; color: #ffffff; text-align: left; width: 1%; white-space: nowrap; font-weight: bold; font-size: 13px;">BİRİM</th>
-                                            <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #E2001A; color: #ffffff; text-align: left; font-weight: bold; font-size: 13px;">ZİMMET ÇIKILACAK SİCİL - İSİM</th>
+                                            <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #B6302C; color: #ffffff; text-align: left; width: 1%; white-space: nowrap; font-weight: bold; font-size: 13px;">BİRİM</th>
+                                            <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #B6302C; color: #ffffff; text-align: left; font-weight: bold; font-size: 13px;">ZİMMET ÇIKILACAK SİCİL - İSİM</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -479,8 +483,8 @@ function generateHTML() {
                                 <table style="width: 100%; border-collapse: collapse; margin-top: 5px;">
                                     <thead>
                                         <tr>
-                                            <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #E2001A; color: #ffffff; text-align: left; width: 1%; white-space: nowrap; font-weight: bold; font-size: 13px;">BİRİM</th>
-                                            <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #E2001A; color: #ffffff; text-align: left; font-weight: bold; font-size: 13px;">ZİMMET ÇIKILACAK SİCİL - İSİM</th>
+                                            <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #B6302C; color: #ffffff; text-align: left; width: 1%; white-space: nowrap; font-weight: bold; font-size: 13px;">BİRİM</th>
+                                            <th style="border: 1px solid #d1d5db; padding: 6px 10px; background-color: #B6302C; color: #ffffff; text-align: left; font-weight: bold; font-size: 13px;">ZİMMET ÇIKILACAK SİCİL - İSİM</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -551,6 +555,19 @@ function showConfirm(message, onYes) {
 }
 
 async function prepareMail() {
+    const bayEl = document.querySelector('input[name="bay"]:checked');
+    const typeEl = document.querySelector('input[name="type"]:checked');
+
+    if (!bayEl) {
+        showAlert("LÜTFEN BİR <b style='color: var(--accent);'>BAKIM MÜDÜRLÜĞÜ</b> (SAW 1 / SAW 2) SEÇİN!");
+        return;
+    }
+
+    if (!typeEl) {
+        showAlert("LÜTFEN BİR <b style='color: var(--accent);'>BAKIM TİPİ</b> SEÇİN!");
+        return;
+    }
+
     const ac = document.getElementById('txtAc').value.toUpperCase().trim();
     const bakim = document.getElementById('txtBakim').value.toUpperCase().trim();
     const dateRaw = document.getElementById('dateInput').value;
@@ -631,10 +648,14 @@ function executeMailPreparation() {
     const ac = document.getElementById('txtAc').value.toUpperCase().trim();
     const bakim = document.getElementById('txtBakim').value.toUpperCase().trim();
     const bay = document.querySelector('input[name="bay"]:checked').value;
-    const subject = `${ac} / ${bakim} BAKIM PAKETİ HK.`;
+    const typeValue = document.querySelector('input[name="type"]:checked').value;
+    const isPeriodic = typeValue === 'periodic';
+    const subject = isPeriodic
+        ? `${ac} / ${bakim} PERİYODİK BAKIM PAKETİ HK.`
+        : `${ac} / ${bakim} BAKIM PAKETİ HK.`;
     const body = generateHTML();
 
-    const toRecipients = bay === 'BAY-1' ? currentSettings.bay1To : bay === 'BAY-2' ? currentSettings.bay2To : currentSettings.bay3To;
+    const toRecipients = bay === 'SAW 1' ? currentSettings.saw1To : currentSettings.saw2To;
     const ccRecipients = currentSettings.cc;
 
     const item = Office.context.mailbox.item;

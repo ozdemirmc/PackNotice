@@ -1,6 +1,6 @@
 :root {
     --primary: #002344;
-    --accent: #E2001A;
+    --accent: #B6302C;
     --bg: #ffffff;
     --surface: #f8fafc;
     --border: #e2e8f0;
@@ -98,6 +98,11 @@ body {
 .radio-stack {
     display: flex;
     gap: 6px;
+}
+
+.radio-group .radio-container {
+    flex: 1;
+    justify-content: center;
 }
 
 .radio-stack {

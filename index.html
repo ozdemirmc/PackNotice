@@ -15,21 +15,17 @@
 
         <main>
             <section class="section">
-                <label class="section-title">BAY SEÇİMİ</label>
+                <label class="section-title">BAKIM MÜDÜRLÜĞÜ SEÇİMİ</label>
                 <div class="radio-group">
-                    <label class="radio-container"><input type="radio" name="bay" value="BAY-1"
-                            checked><span>BAY-1</span></label>
-                    <label class="radio-container"><input type="radio" name="bay"
-                            value="BAY-2"><span>BAY-2</span></label>
-                    <label class="radio-container"><input type="radio" name="bay"
-                            value="BAY-3"><span>BAY-3</span></label>
+                    <label class="radio-container"><input type="radio" name="bay" value="SAW 1"><span>SAW 1</span></label>
+                    <label class="radio-container"><input type="radio" name="bay" value="SAW 2"><span>SAW 2</span></label>
                 </div>
             </section>
 
             <section class="section">
                 <label class="section-title">BAKIM TİPİ</label>
                 <div class="radio-stack">
-                    <label class="radio-container"><input type="radio" name="type" value="planned" checked><span>PLANLI
+                    <label class="radio-container"><input type="radio" name="type" value="planned"><span>PLANLI
                             BAKIM</span></label>
                     <label class="radio-container"><input type="radio" name="type" value="unplanned"><span>PLANSIZ
                             BAKIM</span></label>
@@ -54,21 +50,16 @@
             <section id="skillSection" class="section">
                 <label class="section-title">SKILL SEÇİMİ</label>
                 <div id="skillGrid" class="checkbox-grid">
-                    <label class="check-container"><input type="checkbox" id="chk30"
-                            checked><span>30-MEKANİK</span></label>
-                    <label class="check-container"><input type="checkbox" id="chk35" checked><span>35-KABİN
+                    <label class="check-container"><input type="checkbox" id="chk30"><span>30-MEKANİK</span></label>
+                    <label class="check-container"><input type="checkbox" id="chk35"><span>35-KABİN
                             İÇİ</span></label>
-                    <label class="check-container"><input type="checkbox" id="chk40"
-                            checked><span>40-AVİYONİK</span></label>
-                    <label class="check-container"><input type="checkbox" id="chk51"
-                            checked><span>51-YAPISAL</span></label>
-                    <label class="check-container"><input type="checkbox" id="chk52"
-                            checked><span>52-BOYA</span></label>
-                    <label class="check-container"><input type="checkbox" id="chk53"
-                            checked><span>53-KOLTUK</span></label>
-                    <label class="check-container"><input type="checkbox" id="chk98"
-                            checked><span>98-BOROSKOP</span></label>
-                    <label class="check-container"><input type="checkbox" id="chk99" checked><span>99-NDT</span></label>
+                    <label class="check-container"><input type="checkbox" id="chk36"><span>36-TEKSTİL</span></label>
+                    <label class="check-container"><input type="checkbox" id="chk40"><span>40-AVİYONİK</span></label>
+                    <label class="check-container"><input type="checkbox" id="chk51"><span>51-YAPISAL</span></label>
+                    <label class="check-container"><input type="checkbox" id="chk52"><span>52-BOYA</span></label>
+                    <label class="check-container"><input type="checkbox" id="chk53"><span>53-KOLTUK</span></label>
+                    <label class="check-container"><input type="checkbox" id="chk98"><span>98-BOROSKOP</span></label>
+                    <label class="check-container"><input type="checkbox" id="chk99"><span>99-NDT</span></label>
                 </div>
                 <div id="plannerNote" class="info-note hidden"><strong>PLANNER</strong> MODU AKTİF.</div>
             </section>
@@ -137,27 +128,19 @@
                     </select>
                 </div>
                 <div class="setting-item">
-                    <label>BAY-1 (TO)</label>
-                    <div id="listBay1" class="email-list-container"></div>
+                    <label>SAW 1 ALICI LİSTESİ (TO)</label>
+                    <div id="listSaw1" class="email-list-container"></div>
                     <div class="email-input-row">
-                        <input type="email" id="inBay1" placeholder="E-POSTA ADRESİ...">
-                        <button class="add-btn" onclick="addEmailFromUI('bay1To','inBay1')">+</button>
+                        <input type="email" id="inSaw1" placeholder="E-POSTA ADRESİ...">
+                        <button class="add-btn" onclick="addEmailFromUI('saw1To','inSaw1')">+</button>
                     </div>
                 </div>
                 <div class="setting-item">
-                    <label>BAY-2 (TO)</label>
-                    <div id="listBay2" class="email-list-container"></div>
+                    <label>SAW 2 ALICI LİSTESİ (TO)</label>
+                    <div id="listSaw2" class="email-list-container"></div>
                     <div class="email-input-row">
-                        <input type="email" id="inBay2" placeholder="E-POSTA ADRESİ...">
-                        <button class="add-btn" onclick="addEmailFromUI('bay2To','inBay2')">+</button>
-                    </div>
-                </div>
-                <div class="setting-item">
-                    <label>BAY-3 (TO)</label>
-                    <div id="listBay3" class="email-list-container"></div>
-                    <div class="email-input-row">
-                        <input type="email" id="inBay3" placeholder="E-POSTA ADRESİ...">
-                        <button class="add-btn" onclick="addEmailFromUI('bay3To','inBay3')">+</button>
+                        <input type="email" id="inSaw2" placeholder="E-POSTA ADRESİ...">
+                        <button class="add-btn" onclick="addEmailFromUI('saw2To','inSaw2')">+</button>
                     </div>
                 </div>
                 <div class="setting-item">
@@ -179,7 +162,7 @@
                     <img src="assets/PMTHY.png"
                         style="width: 48px; height: 48px; border-radius: 8px; margin-bottom: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
                     <br><b style="font-size: 13px;">PackNotice</b><br>
-                    <span style="font-size: 9px; color: var(--text-muted);">v1.5</span>
+                    <span style="font-size: 9px; color: var(--text-muted);">v1.6</span>
                     <div style="margin-top: 16px; font-size: 10px; line-height: 1.6; color: var(--text-muted);">
                         BASILIP HAZIR EDİLEN BAKIM PAKETLERİ<br>İÇİN MODERN MAİL BİLDİRİM ARACI
                     </div>
